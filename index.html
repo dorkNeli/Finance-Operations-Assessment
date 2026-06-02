@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nelisa Souza — Finance Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;
+  --surface:#f7f6f3;
+  --surface2:#f0ede8;
+  --border:#e2ddd6;
+  --text:#1a1916;
+  --muted:#6b655d;
+  --accent:#b8611a;
+  --accent2:#4a7c5e;
+  --serif:'Playfair Display',serif;
+  --sans:'Epilogue',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:400;line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+
+/* ── LAYOUT ── */
+.shell{display:flex;flex:1;max-width:1200px;margin:0 auto;width:100%;padding:0 24px}
+
+/* ── COVER ── */
+.cover{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:64px;position:relative;overflow:hidden;border-bottom:1px solid var(--border);
+}
+.cover-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 70% at 80% 20%, #fceede 0%, transparent 60%),
+             radial-gradient(ellipse 40% 50% at 10% 80%, #e8f3ec 0%, transparent 60%);
+}
+.cover-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;opacity:0.5;
+}
+.cover-content{position:relative;z-index:1;max-width:760px}
+.cover-tag{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:32px;display:flex;align-items:center;gap:12px}
+.cover-tag::before{content:'';display:block;width:32px;height:1px;background:var(--accent)}
+.cover h1{font-family:var(--serif);font-size:clamp(48px,7vw,88px);line-height:1;color:#1a1916;margin-bottom:24px;font-weight:400}
+.cover h1 em{font-style:italic;color:var(--accent)}
+.cover-sub{font-size:16px;color:#5a5550;max-width:480px;margin-bottom:56px;line-height:1.9}
+.cover-chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{border:1px solid var(--border);border-radius:20px;padding:8px 18px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cover-start{
+  margin-top:48px;display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);
+  cursor:pointer;background:none;border:none;padding:0;font-family:var(--sans);
+  transition:gap .3s ease;
+}
+.cover-start:hover{gap:18px}
+.cover-start-arrow{font-size:16px;transition:transform .3s ease}
+.cover-start:hover .cover-start-arrow{transform:translateX(4px)}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;padding:40px 0 80px}
+
+/* ── SIDEBAR ── */
+.sidebar{width:260px;flex-shrink:0;padding-right:40px;position:sticky;top:40px;height:fit-content}
+.sidebar-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sc-btn{
+  display:block;width:100%;text-align:left;background:none;border:none;
+  padding:16px 0;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:all .2s ease;position:relative;
+  font-family:var(--sans);
+}
+.sc-btn-num{font-size:10px;letter-spacing:.15em;color:var(--muted);margin-bottom:6px;transition:color .2s}
+.sc-btn-title{font-family:var(--serif);font-size:16px;color:var(--muted);transition:color .2s;font-weight:400;line-height:1.3}
+.sc-btn::after{content:'';position:absolute;left:0;top:0;width:2px;height:100%;background:var(--accent);transform:scaleY(0);transition:transform .3s ease;transform-origin:top}
+.sc-btn.active .sc-btn-num{color:var(--accent)}
+.sc-btn.active .sc-btn-title{color:var(--text)}
+.sc-btn.active::after{transform:scaleY(1)}
+.sc-btn:hover .sc-btn-title{color:var(--text)}
+
+/* ── CONTENT ── */
+.content{flex:1;min-width:0}
+
+.scenario{display:none;animation:fadeIn .35s ease}
+.scenario.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sc-header{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.sc-header-num{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sc-header-num::before{content:'';display:block;width:20px;height:1px;background:var(--accent)}
+.sc-header h2{font-family:var(--serif);font-size:clamp(28px,4vw,48px);line-height:1.1;color:var(--text);font-weight:400;margin-bottom:16px}
+.sc-header-desc{font-size:14px;color:var(--muted);line-height:1.9;max-width:520px}
+
+/* ── ACCORDION ── */
+.q-item{border-bottom:1px solid var(--border)}
+.q-trigger{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  width:100%;background:none;border:none;padding:24px 0;
+  cursor:pointer;gap:20px;text-align:left;font-family:var(--sans);
+  transition:all .2s;
+}
+.q-trigger:hover .q-num{color:var(--accent)}
+.q-trigger:hover .q-text{color:var(--text)}
+.q-left{display:flex;gap:20px;align-items:flex-start;flex:1}
+.q-num{font-family:var(--serif);font-size:28px;color:#d4cec7;line-height:1;flex-shrink:0;transition:color .3s;font-weight:400}
+.q-text{font-size:15px;font-weight:500;color:var(--muted);line-height:1.45;padding-top:4px;transition:color .2s}
+.q-trigger.open .q-num{color:var(--accent)}
+.q-trigger.open .q-text{color:var(--text)}
+.q-icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:16px;transition:all .3s;margin-top:4px}
+.q-trigger.open .q-icon{background:var(--accent);border-color:var(--accent);color:#fff;transform:rotate(45deg)}
+.q-trigger:hover .q-num{color:var(--accent)}
+.q-trigger:hover .q-text{color:var(--text)}
+
+.q-body{display:none;padding:0 0 28px 48px}
+.q-body.open{display:block;animation:bodyIn .25s ease}
+@keyframes bodyIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── ANSWER ELEMENTS ── */
+.q-body p{color:#2e2b26;font-size:14.5px;line-height:1.85;margin-bottom:14px}
+.q-body p:last-child{margin-bottom:0}
+
+.ilist{list-style:none;margin:16px 0}
+.ilist li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:#3e3a34;line-height:1.65}
+.ilist li:last-child{border-bottom:none}
+.ilist li::before{content:'—';color:var(--accent);flex-shrink:0;font-weight:400}
+.ilist li strong{color:var(--text);font-weight:500}
+
+.callout{border-left:2px solid var(--accent);padding:14px 18px;margin:18px 0;background:rgba(184,97,26,.06);border-radius:0 4px 4px 0}
+.callout p{color:#5a3a1a;font-size:13.5px;margin:0!important;font-style:italic;line-height:1.7}
+.callout strong{font-style:normal;color:var(--accent);font-weight:500}
+
+.callout-green{border-left:2px solid var(--accent2);background:rgba(74,124,94,.06)}
+.callout-green p{color:#2d5040}
+.callout-green strong{color:var(--accent2)}
+
+.priority-list{margin:16px 0}
+.p-item{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.p-item:last-child{border-bottom:none}
+.p-num{width:28px;height:28px;border-radius:50%;background:rgba(184,97,26,.1);border:1px solid rgba(184,97,26,.25);color:var(--accent);font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.p-title{font-size:13.5px;font-weight:500;color:var(--text);margin-bottom:4px}
+.p-desc{font-size:13px;color:#4a4640;line-height:1.6}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 18px}
+.card-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;font-weight:500}
+.card p{font-size:13px;color:#3e3a34;line-height:1.6;margin:0!important}
+.card-full{grid-column:1/-1}
+
+.tl{margin:14px 0}
+.tl-item{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)}
+.tl-item:last-child{border-bottom:none}
+.tl-time{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500;padding-top:2px}
+.tl-body{font-size:13px;color:#3e3a34;line-height:1.7}
+
+.partner-group{margin-bottom:22px}
+.pg-title{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.p-row{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid rgba(226,221,214,.7);font-size:13px}
+.p-row:last-child{border-bottom:none}
+.p-name{color:var(--text);font-weight:500;min-width:140px;flex-shrink:0;line-height:1.5}
+.p-info{color:#4a4640;line-height:1.55}
+
+.kpi-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:11.5px;color:#4a4640;white-space:nowrap}
+
+.sec-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px;font-weight:500}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:28px 64px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.foot-name{font-family:var(--serif);font-size:18px;color:var(--text);font-weight:400}
+.foot-link{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.foot-link:hover{text-decoration:underline}
+
+@media(max-width:720px){
+  .cover{padding:40px 24px}
+  .shell{padding:0 20px}
+  .main{flex-direction:column;padding:28px 0 60px}
+  .sidebar{width:100%;padding-right:0;padding-bottom:32px;position:static}
+  .sc-btn{display:inline-block;width:auto;border:1px solid var(--border);border-radius:20px;padding:8px 16px;margin-right:8px;margin-bottom:8px}
+  .sc-btn::after{display:none}
+  .sc-btn.active{border-color:var(--accent)}
+  .sc-buttons-wrap{display:flex;flex-wrap:wrap}
+  .q-body{padding-left:0}
+  .cards{grid-template-columns:1fr}
+  footer{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover" id="top">
+  <div class="cover-bg"></div>
+  <div class="cover-grid"></div>
+  <div class="cover-content">
+    <div class="cover-tag">Finance Case Study</div>
+    <h1>Cash, risk,<br>and <em>operations</em>.</h1>
+    <p class="cover-sub">Four scenarios covering cash flow management, strategic finance partnership, crisis prioritization, and business ownership thinking.</p>
+    <div class="cover-chips">
+      <span class="chip">Nelisa Souza</span>
+      <span class="chip">Finance &amp; Operations</span>
+      <span class="chip">4 Scenarios · 24 Questions</span>
+    </div>
+    <button class="cover-start" onclick="document.getElementById('main-shell').scrollIntoView({behavior:'smooth'})">
+      Explore answers <span class="cover-start-arrow">→</span>
+    </button>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="shell" id="main-shell">
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-label">Scenarios</div>
+    <div class="sc-buttons-wrap">
+      <button class="sc-btn active" onclick="switchScenario('s1',this)">
+        <div class="sc-btn-num">01</div>
+        <div class="sc-btn-title">Cash Flow &amp; Growth</div>
+      </button>
+      <button class="sc-btn" onclick="switchScenario('s2',this)">
+        <div class="sc-btn-num">02</div>
+        <div class="sc-btn-title">Strategic Finance Partner</div>
+      </button>
+      <button class="sc-btn" onclick="switchScenario('s3',this)">
+        <div class="sc-btn-num">03</div>
+        <div class="sc-btn-title">Prioritization Under Pressure</div>
+      </button>
+      <button class="sc-btn" onclick="switchScenario('s4',this)">
+        <div class="sc-btn-num">04</div>
+        <div class="sc-btn-title">Ownership &amp; Business Thinking</div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ══ SCENARIO 1 ══ -->
+    <section id="s1" class="scenario active">
+      <div class="sc-header">
+        <div class="sc-header-num">Scenario 01</div>
+        <h2>Cash Flow &amp;<br>Growth Management</h2>
+        <p class="sc-header-desc">The company is growing quickly. Expenses on Net 30, revenue arriving Net 60–90. Cash tightening every month. Some clients represent a large share of revenue.</p>
+      </div>
+
+      <!-- Q1 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">01</div><div class="q-text">What are the biggest financial and operational risks?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>The core problem is structural: expenses leave on Net 30, but cash arrives on Net 60–90. As the company grows, that gap widens — you're financing your own growth before clients pay.</p>
+          <ul class="ilist">
+            <li><strong>Operational squeeze:</strong> Payroll, rent, and taxes don't wait for receivables. As volume scales, so does the pressure — and there's no natural relief valve.</li>
+            <li><strong>Late payment amplification:</strong> Net 60 on paper often means Net 75–90 in practice. That makes forecasting nearly impossible and turns planning into guesswork.</li>
+            <li><strong>Supplier pressure:</strong> If we start paying late, suppliers raise prices or tighten terms — compressing margins exactly when cash is already constrained.</li>
+            <li><strong>Concentration risk:</strong> One client at 25–30% of revenue is an existential dependency. If they delay, the whole company feels it immediately.</li>
+            <li><strong>Brazil-specific:</strong> Clients may already have Serasa flags (PEFIN, REFIN, protests) that signal default risk. Without active monitoring, you only find out when payments stop — too late to react.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">02</div><div class="q-text">What would be your immediate priorities during the next 30 days?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>Before acting, I'd want to understand where exactly the pressure is — not just that cash is tight, but <em>when</em> it will be critical. That changes everything.</p>
+          <div class="priority-list">
+            <div class="p-item">
+              <div class="p-num">1</div>
+              <div><div class="p-title">13-week rolling cash flow forecast</div><div class="p-desc">Week-by-week, not monthly. Turns "we're tight" into "we have a problem in week 4" — which is actionable. Separate operational cash from reserves for clarity.</div></div>
+            </div>
+            <div class="p-item">
+              <div class="p-num">2</div>
+              <div><div class="p-title">Cost triage</div><div class="p-desc">Separate fixed vs variable. Identify anything deferrable without operational impact. The goal isn't cutting indiscriminately — it's buying time and preserving what matters.</div></div>
+            </div>
+            <div class="p-item">
+              <div class="p-num">3</div>
+              <div><div class="p-title">Collections push</div><div class="p-desc">Map overdue AR, rank by size and delay, make direct contact. A personal call recovers cash faster than any automated reminder — and signals seriousness to the client.</div></div>
+            </div>
+            <div class="p-item">
+              <div class="p-num">4</div>
+              <div><div class="p-title">Tax position review</div><div class="p-desc">Accrual recognition can mean paying taxes on money not yet received. This is often fixable — but only if identified early enough to act.</div></div>
+            </div>
+            <div class="p-item">
+              <div class="p-num">5</div>
+              <div><div class="p-title">Serasa checks on key clients</div><div class="p-desc">Early signals give time to act, not just react. Running checks now — not after a missed payment — is the difference between a controlled situation and a crisis.</div></div>
+            </div>
+          </div>
+          <div class="callout"><p><strong>Tradeoff:</strong> Pushing collections too aggressively risks damaging client relationships, especially with large accounts. The approach should match the relationship — directness without pressure.</p></div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">03</div><div class="q-text">What long-term operational or financial processes would you implement?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>The goal shifts from firefighting to building structural resilience — processes that make cash flow predictable and reduce concentration risk over time.</p>
+          <ul class="ilist">
+            <li><strong>Proactive tax planning:</strong> Not just compliance — optimizing entity structure, timing of recognition, leveraging credits. Worth reviewing annually; critical now with Brazil's tax reform underway.</li>
+            <li><strong>Restructured procurement:</strong> Renegotiate supplier terms to align with the receivables cycle. <em>Tradeoff: suppliers may require volume commitments in exchange — worth mapping before negotiating.</em></li>
+            <li><strong>Formal payment terms policy:</strong> Net 30 default for new clients; Net 60+ requires explicit approval and should be reserved for large, low-risk accounts. Protects working capital, but may slow some deals — a deliberate tradeoff.</li>
+            <li><strong>Selective early payment incentives:</strong> Only when the math works. A 1% discount for 30-day early payment is often worth it; 3% usually isn't. Apply surgically, not broadly.</li>
+            <li><strong>Credit policy with concentration limits:</strong> Mandatory checks before extended terms. No single client above 10% of revenue. This takes time to achieve — it's a direction, not an overnight switch.</li>
+            <li><strong>Continuous Serasa monitoring:</strong> Real-time alerts when client profiles change, not annual spot checks. The goal is to see deterioration before it becomes a default.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">04</div><div class="q-text">What banking, treasury, financing, or credit solutions would you explore?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>I'd explore a mix depending on what the gap looks like and what's already available. Every option has a real cost — the choice depends on timing, scale, and the health of the underlying business.</p>
+          <div class="cards">
+            <div class="card">
+              <div class="card-lbl">Revolving credit line</div>
+              <p>Flexible for short-term gaps. But it should never fund structural losses — that just delays the problem. <em>Risk: it can mask bad margins if not monitored.</em></p>
+            </div>
+            <div class="card">
+              <div class="card-lbl">Invoice factoring / FIDC</div>
+              <p>Converts AR into immediate cash, scales with revenue. <em>Downside: costly in Brazil (2–5%/month), and some clients react poorly to third-party contact.</em></p>
+            </div>
+            <div class="card">
+              <div class="card-lbl">Supply chain finance</div>
+              <p>Suppliers get paid early via a bank; we pay the bank on our terms. Improves relationships without hurting cash. <em>Risk: adds complexity and a financing cost.</em></p>
+            </div>
+            <div class="card">
+              <div class="card-lbl">Trade credit insurance</div>
+              <p>Protects against client default — especially valuable with high concentration. Not cheap, but can justify extending terms to large clients more confidently.</p>
+            </div>
+            <div class="card card-full">
+              <div class="card-lbl">Short-term treasury (compromissadas)</div>
+              <p>Idle cash should always be working. Compromissadas offer low risk, high liquidity, and easy implementation. No reason to leave cash sitting with zero return.</p>
+            </div>
+          </div>
+          <div class="callout"><p><strong>Key principle:</strong> These tools manage timing gaps — they don't fix a broken business model. Before deciding, I'd want to know: current credit score, existing banking relationships, and whether any receivables are already pledged.</p></div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">05</div><div class="q-text">How would you reduce dependency on high-risk clients?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>The goal is replacing fragility with optionality — no single client should have the power to trigger a crisis.</p>
+          <ul class="ilist">
+            <li><strong>Concentration caps:</strong> No single client above 10% of revenue; top 5 combined ideally under 25%. This is a direction, not a rule to enforce overnight.</li>
+            <li><strong>Renegotiate terms with large clients:</strong> Push for milestone billing, upfront deposits, or shorter cycles. Large clients have leverage, so timing and relationship quality matter. Don't force it — earn it.</li>
+            <li><strong>Diversify the pipeline actively:</strong> Target mid-size clients at 3–5% each. More clients = more predictability, even if each deal is smaller. Safer by design.</li>
+            <li><strong>Multi-year contracts for strategic clients:</strong> Lock in longer agreements where possible — reduces churn risk and improves forecasting visibility.</li>
+            <li><strong>Cash buffer tied to concentration:</strong> Minimum reserve equal to 3 months of revenue from the largest client. So a delay is a managed inconvenience, not a crisis.</li>
+            <li><strong>Credit checks before extending terms:</strong> If the risk profile is high, require upfront payment or guarantees. Non-negotiable.</li>
+          </ul>
+          <div class="callout"><p><strong>Tradeoff:</strong> Diversifying revenue takes time and sales capacity. In the short term, you still depend on existing clients — managing those relationships well while building the pipeline is equally important.</p></div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">06</div><div class="q-text">What reports, KPIs, or dashboards would you monitor weekly?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>I focus on cash and collection metrics weekly — because these are the earliest indicators of something going wrong. Everything else can be monthly.</p>
+          <div class="kpi-row">
+            <span class="kpi">Cash position &amp; runway</span>
+            <span class="kpi">DSO</span>
+            <span class="kpi">DPO</span>
+            <span class="kpi">Invoiced vs collected</span>
+            <span class="kpi">AR aging (30/60/90+)</span>
+            <span class="kpi">Cash conversion cycle</span>
+            <span class="kpi">Budget vs actual</span>
+            <span class="kpi">Burn rate</span>
+          </div>
+          <div class="callout-green callout"><p><strong>Brazil note:</strong> A growing gap between invoiced revenue and cash collected can signal a tax efficiency issue — particularly if on the wrong regime. Worth watching closely and reviewing with a tax advisor if the gap is persistent.</p></div>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">07</div><div class="q-text">If cash is critically tight — what gets paid first, what can wait, and how do you communicate?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>The principle: protect what keeps the business running and the people in it. Everything else is negotiable.</p>
+          <div class="priority-list">
+            <div class="p-item">
+              <div class="p-num">1</div>
+              <div><div class="p-title">Payroll — non-negotiable</div><div class="p-desc">Beyond the legal risk, a team that doubts they'll be paid loses focus immediately — and that directly worsens the revenue problem. Never delay this.</div></div>
+            </div>
+            <div class="p-item">
+              <div class="p-num">2</div>
+              <div><div class="p-title">Critical suppliers</div><div class="p-desc">If they stop, the service stops. Lost clients and lost revenue far exceed the cost of the unpaid invoice. Operational continuity comes first.</div></div>
+            </div>
+            <div class="p-item">
+              <div class="p-num">3</div>
+              <div><div class="p-title">Tax obligations</div><div class="p-desc">Penalties in Brazil compound fast and Receita Federal doesn't negotiate easily once you're behind. Protect this before anything discretionary.</div></div>
+            </div>
+            <div class="p-item">
+              <div class="p-num">4</div>
+              <div><div class="p-title">Everything else — defer or renegotiate</div><div class="p-desc">Subscriptions, non-critical services, secondary suppliers. Pause, negotiate, or delay — with direct communication before the due date.</div></div>
+            </div>
+          </div>
+          <div class="callout"><p><strong>Important tradeoff:</strong> Don't cut sales and marketing too aggressively. The business is part service, part commercial — reducing the pipeline means less cash coming in later. Keep what generates return. Pause what doesn't.</p></div>
+          <p>On communication: always get ahead of it. Tell people before you miss a payment. Be brief, give a realistic date, and pay at least part if possible. Silence damages trust far more than a late payment does.</p>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">08</div><div class="q-text">What additional information would you request before making decisions?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>Without a full picture, any decision is based on assumptions — and assumptions in a cash crisis are dangerous.</p>
+          <div class="cards">
+            <div class="card">
+              <div class="card-lbl">Internal financials</div>
+              <p>P&amp;L, balance sheet, and actual (not projected) cash flow. AR aging, payroll schedule, existing credit lines.</p>
+            </div>
+            <div class="card">
+              <div class="card-lbl">Cost visibility</div>
+              <p>Breakdown by project or department — to understand what's profitable and what's not. If this visibility doesn't exist, I'd start building it immediately.</p>
+            </div>
+            <div class="card">
+              <div class="card-lbl">Contracts</div>
+              <p>Real payment terms — not just what's written, but what actually happens. The delta between contract and practice is often the source of the problem.</p>
+            </div>
+            <div class="card">
+              <div class="card-lbl">Revenue breakdown</div>
+              <p>Sales pipeline, recurring vs one-off revenue, and concentration: top 5 clients as % of total.</p>
+            </div>
+            <div class="card card-full">
+              <div class="card-lbl">External — Brazil</div>
+              <p>Serasa data for key clients: score, default history, legal flags. Cross-reference with how they behave in the broader market. A client paying us on time but struggling elsewhere is an early warning sign worth acting on.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SCENARIO 2 ══ -->
+    <section id="s2" class="scenario">
+      <div class="sc-header">
+        <div class="sc-header-num">Scenario 02</div>
+        <h2>Acting as a Strategic<br>Finance Partner</h2>
+        <p class="sc-header-desc">Beyond bookkeeping. Management expects help improving financial operations, identifying risks, researching solutions, and proactively suggesting improvements.</p>
+      </div>
+
+      <!-- Q1 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">01</div><div class="q-text">How would you identify operational or financial inefficiencies?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>I start with the numbers, then move to people and process — in that order, because data reveals the symptoms and people reveal the causes.</p>
+          <ul class="ilist">
+            <li><strong>P&amp;L line by line:</strong> Looking for costs growing faster than revenue, margins compressing, or categories that are hard to explain. These are usually symptoms of something operational upstream.</li>
+            <li><strong>Manual data movement:</strong> If someone is manually copying data between systems, that's almost always a sign of inefficiency — and a source of accumulating errors that no one is tracking.</li>
+            <li><strong>Vendor and tool spending:</strong> Companies often keep paying for things they've outgrown, duplicated, or stopped using. A quarterly audit usually surfaces quick wins.</li>
+            <li><strong>Information bottlenecks:</strong> If key data lives with one person or in one spreadsheet, workflows break whenever that person is unavailable. That's a structural risk, not just an operational inconvenience.</li>
+            <li><strong>Ask the team directly:</strong> The people doing the work every day already know where the friction is. They just haven't been asked — or haven't felt it was worth raising.</li>
+          </ul>
+          <div class="callout"><p><strong>Tradeoff:</strong> Fixing inefficiencies always involves change management. Some improvements pay off immediately; others require investment in time, systems, or training before the return shows up. Sequencing matters.</p></div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">02</div><div class="q-text">What external partners, advisors, or platforms would you recommend?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>The right partners depend on company size, stage, and complexity — I'd assess before recommending. That said, here's how I think about each category.</p>
+          <div class="partner-group">
+            <div class="pg-title">Tax &amp; Fiscal Intelligence</div>
+            <div class="p-row"><div class="p-name">IOB (Thomson Reuters)</div><div class="p-info">Go-to for Brazilian tax legislation, compliance calendars, and practical guidance across all levels. Essential for staying ahead of changes — especially with the reform underway.</div></div>
+            <div class="p-row"><div class="p-name">Tax advisor (e.g. VBR)</div><div class="p-info">Not just compliance — forward-looking decisions on structure, timing, and optimization. Worth significantly more than the cost.</div></div>
+          </div>
+          <div class="partner-group">
+            <div class="pg-title">Banking — I'd always recommend a mix</div>
+            <div class="p-row"><div class="p-name">Traditional (e.g. Itaú)</div><div class="p-info">Solid for credit relationships and structured products. Slower, but reliable for long-term stability and larger credit lines.</div></div>
+            <div class="p-row"><div class="p-name">Modern (e.g. BTG Empresas)</div><div class="p-info">Faster credit, better digital tools, more efficient for day-to-day finance. Great complement to a traditional bank.</div></div>
+            <div class="p-row"><div class="p-name">Fintechs (e.g. QI Tech)</div><div class="p-info">Ideal for scaling companies that need embedded finance or flexible credit infrastructure. Not a replacement — a layer.</div></div>
+          </div>
+          <div class="partner-group">
+            <div class="pg-title">Software — Brazil-specific</div>
+            <div class="p-row"><div class="p-name">Domínio</div><div class="p-info">Robust, built around Brazilian compliance requirements. My preference for structured environments. Very complete.</div></div>
+            <div class="p-row"><div class="p-name">Omie</div><div class="p-info">More user-friendly, integrates finance, sales, invoicing, and CRM. Great for growing companies that need everything connected.</div></div>
+            <div class="p-row"><div class="p-name">NetSuite</div><div class="p-info">For larger companies that need that level of complexity. Overkill before that scale — expensive and time-consuming to implement.</div></div>
+            <div class="p-row"><div class="p-name">QuickBooks</div><div class="p-info">Useful as a bridge for international reporting, but usually needs a Brazilian system running alongside it.</div></div>
+          </div>
+          <div class="callout"><p><strong>Legal:</strong> Complex or high-value situations warrant firms like Pinheiro Neto. Day-to-day: a smaller, context-aware firm is more practical and significantly more cost-effective.</p></div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">03</div><div class="q-text">How would you support management on taxes, international entities, banking, payments, and scaling?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <ul class="ilist">
+            <li><strong>Taxes:</strong> Map the current regime (Simples, Presumido, or Real) and assess whether it still makes sense. Prepare a decision-ready analysis before involving the tax advisor — so we're not paying for discovery time. Review at least annually; with the reform, probably more often.</li>
+            <li><strong>International entities:</strong> Research structure options, map pros and cons, flag the Brazilian tax implications (which are significant and often underestimated). My role is to arrive at the specialist conversation prepared — not to replace them.</li>
+            <li><strong>Contractors:</strong> Review current structures and flag CLT risk. Misclassification is a real liability in Brazil and tends to surface only when it's already a costly problem.</li>
+            <li><strong>Banking:</strong> Maintain an active map of all relationships — what each bank is used for, credit available, gaps. Relationships should be managed proactively, not only activated in moments of need.</li>
+            <li><strong>International payments:</strong> Analyze FX exposure, IOF cost, optimal payment routes, and documentation requirements. There's almost always room to reduce friction and cost here.</li>
+            <li><strong>Scaling:</strong> Identify when systems or processes are approaching their limits before they break. Bring options to the table ahead of the decision, not after the bottleneck is already hurting the business.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">04</div><div class="q-text">How do you research unfamiliar topics before presenting recommendations?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>My starting point is always: what decision are we actually trying to make? A vague question produces vague research — and vague recommendations that no one acts on.</p>
+          <ul class="ilist">
+            <li><strong>Add context before researching:</strong> Company size, budget, stage, risk appetite. The right answer for a Series B is often wrong for a 20-person team — and presenting it as universal is a mistake.</li>
+            <li><strong>Separate fact, practice, and opinion:</strong> What the regulation says, what companies actually do, and what advisors recommend can be three different things. Being clear about which is which builds credibility.</li>
+            <li><strong>Start with official sources:</strong> Receita Federal, Banco Central, legal frameworks for anything with compliance risk. Then layer in what works in practice — because sometimes the gap between theory and reality is the actual insight.</li>
+            <li><strong>Present options, not just answers:</strong> 2–3 options with pros, cons, costs, and risks. Then recommend one, with reasoning. The goal is to make the decision easier — not to dump information and call it analysis.</li>
+            <li><strong>Know when to involve a specialist:</strong> For complex topics, my role is to prepare the ground, ask the right questions, and integrate their input. Not to pretend I know everything.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">05</div><div class="q-text">What automations, workflows, controls, or operational improvements would you recommend?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <div class="sec-lbl">Automations I'd prioritize first</div>
+          <ul class="ilist">
+            <li><strong>Journal entries:</strong> Recurring entries automated inside the ERP (Omie, Domínio) or via AppScript. The issue isn't time per entry — it's accumulated errors and inconsistency that nobody catches until the close.</li>
+            <li><strong>AR reminders:</strong> Automated follow-up at 30/45/60 days overdue. The team only intervenes when genuinely needed — not as a default for every invoice.</li>
+            <li><strong>Bank reconciliation:</strong> Daily automated matching, exceptions flagged for review. Manual reconciliation at scale is a liability — errors compound and reviews happen too late.</li>
+            <li><strong>Email organization:</strong> Simple filters to route invoices, bank alerts, and tax notices. Removes noise; ensures nothing critical is missed in a busy inbox.</li>
+          </ul>
+          <div class="sec-lbl">Workflows and controls</div>
+          <ul class="ilist">
+            <li><strong>Approvals inside the system — not over email.</strong> Creates an auditable trail, removes bottlenecks, and gives management real visibility into what's been approved and by whom.</li>
+            <li><strong>Cloud-first information management:</strong> No critical process should depend on one person. If someone is unavailable, the work continues. This is basic resilience, not a nice-to-have.</li>
+            <li><strong>Real-time dashboards instead of emailed reports.</strong> Management should be able to check numbers without requesting them — and numbers should be current, not last Thursday's export.</li>
+          </ul>
+          <div class="sec-lbl">KPIs I'd track</div>
+          <div class="kpi-row">
+            <span class="kpi">Revenue growth</span><span class="kpi">Gross &amp; net margins</span><span class="kpi">EBITDA</span>
+            <span class="kpi">Cash flow</span><span class="kpi">DSO / DPO</span><span class="kpi">Burn rate</span>
+            <span class="kpi">AR aging</span><span class="kpi">Budget vs actual</span>
+          </div>
+          <div class="callout"><p>Reports should include visuals and clear takeaways. A spreadsheet full of numbers without context doesn't support decisions — it just creates more questions.</p></div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">06</div><div class="q-text">How would you build trust with banks, vendors, accounting firms, and partners?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>Trust is built from the inside out. Before asking for anything — credit, better terms, flexibility — get your own house in order. Clean credit profile, organized documentation, reliable financials. Banks and partners will verify anyway — so it's better that everything matches what you're saying.</p>
+          <ul class="ilist">
+            <li><strong>Transparency over surprise:</strong> If something goes wrong, communicate before the deadline — not after. A company that acknowledges a problem and shows a plan is far more trustworthy than one that goes silent.</li>
+            <li><strong>Consistency:</strong> Partners trust companies that are predictable and organized. One-off chaos is recoverable. Recurring chaos erodes confidence permanently.</li>
+            <li><strong>Long-term mindset:</strong> Vendors who trust you will support you when things get tight. Vendors who see you as transactional won't. This takes time to build and seconds to lose.</li>
+          </ul>
+          <div class="cards">
+            <div class="card"><div class="card-lbl">Banks</div><p>Share results and updates proactively — not only when you need credit. Build the relationship before you need it. That's when terms are best.</p></div>
+            <div class="card"><div class="card-lbl">Vendors</div><p>Pay on time when possible. When you can't, communicate early and avoid partial payments without explanation — those erode trust fastest.</p></div>
+            <div class="card"><div class="card-lbl">Accounting firms</div><p>Send organized information in advance. Good accounting requires good input — treat them as partners, not just compliance vendors.</p></div>
+            <div class="card"><div class="card-lbl">Strategic partners</div><p>Share plans, challenges, and progress. Strong partnerships are built on real understanding — not just contract terms and quarterly check-ins.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SCENARIO 3 ══ -->
+    <section id="s3" class="scenario">
+      <div class="sc-header">
+        <div class="sc-header-num">Scenario 03</div>
+        <h2>Prioritization<br>Under Pressure</h2>
+        <p class="sc-header-desc">Everything happens on the same day: large client payment delayed, payroll due in 3 days, supplier threatening suspension, management needs projections, accountant needs documents, employee has a reimbursement issue.</p>
+      </div>
+
+      <!-- Q1 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">01</div><div class="q-text">How would you prioritize the situation?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>I prioritize based on two things: operational impact and information dependency — because some items unlock decisions on all the others.</p>
+          <div class="priority-list">
+            <div class="p-item"><div class="p-num">1</div><div><div class="p-title">Employee reimbursement — resolve immediately</div><div class="p-desc">Fastest to close, disproportionate impact on trust and focus. Solved in minutes — removes that risk entirely before moving to the harder problems.</div></div></div>
+            <div class="p-item"><div class="p-num">2</div><div><div class="p-title">Delayed client payment — contact now</div><div class="p-desc">This is the key input for every other decision. Is the cash arriving in 2 days or 30? That changes everything — payroll coverage, supplier negotiation, management projections.</div></div></div>
+            <div class="p-item"><div class="p-num">3</div><div><div class="p-title">Payroll (due in 3 days)</div><div class="p-desc">Once I know the cash timeline, I decide how to cover it — existing cash or short-term bridge. Non-negotiable on both legal and human grounds.</div></div></div>
+            <div class="p-item"><div class="p-num">4</div><div><div class="p-title">Supplier threatening suspension</div><div class="p-desc">First: is this supplier critical to operations? If yes — urgent negotiation. If not — clear communication and realistic timeline. The key is never going silent.</div></div></div>
+            <div class="p-item"><div class="p-num">5</div><div><div class="p-title">Cash flow projections for management</div><div class="p-desc">Now that I have real inputs, I can build something reliable rather than speculative. I also align on what level of detail they actually need and when.</div></div></div>
+            <div class="p-item"><div class="p-num">6</div><div><div class="p-title">Accountant documentation — most deferrable</div><div class="p-desc">Important, but the least time-critical item on the list. I communicate a clear timeline and deliver on it — no surprises.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">02</div><div class="q-text">What actions in the first 1h, 24h, and 72h?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <div class="tl">
+            <div class="tl-item">
+              <div class="tl-time">1 hour</div>
+              <div class="tl-body">Resolve employee reimbursement and confirm in writing. Contact the client — understand the real reason and get a confirmed cash timeline. Check current cash balance vs payroll requirement. Call the critical supplier (if applicable) and negotiate. Send a brief written update to management: what's happening, what I'm doing, what I need from them. Even one paragraph is better than silence.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">24 hours</div>
+              <div class="tl-body">Update cash flow projection with real inputs — not estimates. Decide how payroll will be covered (existing cash or short-term bridge). Communicate clearly with all suppliers, especially non-critical ones. Share initial projections with management. Send accountant a clear, realistic timeline for the documents.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">72 hours</div>
+              <div class="tl-body">Payroll fully executed. Follow up with client — escalate if needed, with a clear record of all communications. Confirm supplier situation is stabilized. Share updated cash view with management. Begin identifying structural actions to prevent recurrence — because if it happened once, the conditions are probably still there.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">03</div><div class="q-text">What information would you need immediately?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>Before I can act on any of this with confidence, I need a clear picture of the actual situation — not the assumed one.</p>
+          <ul class="ilist">
+            <li><strong>Current cash balance:</strong> What's actually available today — not last week's number.</li>
+            <li><strong>Payroll details:</strong> Total amount, exact date, and bank cutoff time. The cutoff matters as much as the date.</li>
+            <li><strong>Client payment:</strong> How much, when due, why delayed, and who to reach on their side. A contact who can actually confirm a date, not a general inbox.</li>
+            <li><strong>Supplier situation:</strong> How much we owe, how late, and whether suspension is a real operational threat or a negotiating tactic. These require different responses.</li>
+            <li><strong>Credit options:</strong> Any available credit line, overdraft, or receivables financing. I need to know what tools I have before I decide how to use them.</li>
+            <li><strong>Employee reimbursement:</strong> Amount and what the issue actually is — approval, bank details, system error. Each has a different fix.</li>
+            <li><strong>Accountant request:</strong> Exactly what's needed and whether there's a hard regulatory deadline. If there is, that changes the priority order.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">04</div><div class="q-text">What communications would you send internally and externally?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>The tone and timing of communication is just as important as the financial response. Getting ahead of situations prevents them from becoming bigger ones.</p>
+          <div class="cards">
+            <div class="card"><div class="card-lbl">Employee</div><p>Handle directly and immediately. Confirm resolution in writing. No bureaucracy — just a fast, clear fix and confirmation.</p></div>
+            <div class="card"><div class="card-lbl">Management</div><p>Clear, structured update within the first hour — even if brief. What's happening, what I'm doing, what I need. Silence erodes confidence fast — even a short message is far better.</p></div>
+            <div class="card"><div class="card-lbl">Accountant</div><p>"Managing a cash flow situation today. Documents by [date/time]. Let me know if anything has a hard regulatory deadline." Professional and direct.</p></div>
+            <div class="card"><div class="card-lbl">Client</div><p>Reach out directly. Collaborative tone — not aggressive. Focus on understanding what's happening and getting a confirmed payment date, ideally in writing.</p></div>
+            <div class="card card-full"><div class="card-lbl">Supplier</div><p>Acknowledge the delay, give a realistic payment date, offer partial payment if possible. Always in writing — verbal commitments in these situations don't hold well.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">05</div><div class="q-text">What risks would concern you most?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <ul class="ilist">
+            <li><strong>Payroll default:</strong> Immediate legal exposure and a trust problem that doesn't recover quickly. Even a partial delay triggers disengagement — and disengaged teams stop performing before they actually quit.</li>
+            <li><strong>Client default (not just delay):</strong> The key question is whether this is a timing issue or a structural financial problem. A quick Serasa check helps answer that. If it's the latter, everything changes — collections escalate, exposure review begins, and alternative revenue needs to accelerate.</li>
+            <li><strong>Supplier interruption:</strong> If a critical supplier stops, operations stop. The knock-on effect — lost revenue, unhappy clients, reputational damage — is usually far larger than the original unpaid invoice.</li>
+            <li><strong>Uncontrolled information spread:</strong> If people find out about the situation informally or through rumor, trust collapses fast and in ways that are hard to repair. Proactive, clear communication is as important as the financial response itself.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">06</div><div class="q-text">How would you avoid similar situations in the future?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <ul class="ilist">
+            <li><strong>13-week rolling cash flow — updated weekly:</strong> Problems only become crises when they're invisible. This doesn't eliminate gaps — it turns emergencies into planned interventions with enough time to act.</li>
+            <li><strong>Continuous client credit monitoring:</strong> Don't wait for a missed payment to act. Serasa monitoring means you can respond before the payment fails — not after. That window is the difference between a managed situation and a crisis.</li>
+            <li><strong>Pre-approved credit line — secured during stable times:</strong> During a crisis, credit is slow and expensive. During stability, it's fast and cheap. The time to secure it is before you need it.</li>
+            <li><strong>Reimbursement process with fixed, predictable dates:</strong> Submit by Friday, pay by Tuesday. Simple rule, automated where possible. Removes the ambiguity that causes these issues in the first place.</li>
+            <li><strong>Proactive AR follow-up — before due dates:</strong> A brief check-in a few days before the due date prevents most late payments. Automate reminders; intervene manually only when needed.</li>
+            <li><strong>Cash reserve policy — minimum 60 days of operating costs:</strong> Not every problem can be anticipated. This buffer means delays don't immediately become crises — it buys time and optionality.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SCENARIO 4 ══ -->
+    <section id="s4" class="scenario">
+      <div class="sc-header">
+        <div class="sc-header-num">Scenario 04</div>
+        <h2>Ownership &amp;<br>Business Thinking</h2>
+        <p class="sc-header-desc">In my own words — how I think about finance, what I've seen go wrong, where the real value is, and where I've made a difference.</p>
+      </div>
+
+      <!-- Q1 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">01</div><div class="q-text">What differentiates a good bookkeeper from a strong finance and operations manager?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>A good bookkeeper is accurate and organized — they record what happened correctly, nothing is missing, the foundation is solid. That's genuinely important work. But it's usually where the role ends.</p>
+          <p>A finance and operations manager works with that same foundation and goes further. They understand the business behind the numbers — not just that costs went up, but <em>why</em>, what it signals, and what should happen next because of it.</p>
+          <p>The other key difference is orientation: a bookkeeper looks back. A finance manager looks forward — building forecasts, spotting risks before they arrive, improving processes so problems don't repeat.</p>
+          <div class="callout"><p>In practice, the shift isn't just technical — it's a change in how you engage with the business. You stop being the person who reports what happened and start being the person who helps decide what happens next.</p></div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">02</div><div class="q-text">What are the most common financial mistakes growing companies make?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>The one I see most often: accounts payable treated as basic admin — assigned to anyone, disconnected from cash flow planning. The result is predictable: late payments, no visibility of upcoming obligations, supplier relationships that quietly deteriorate.</p>
+          <p>But the less obvious problem is paying at the <em>wrong time</em>. Paying too early is just as damaging as paying late — you're using cash before you need to. The goal is to pay as close to the due date as possible, not weeks early out of habit or disorganization.</p>
+          <p>When AP is managed well, it's a cash flow tool. When it's managed poorly, it creates a chain: cash shortages, supplier pressure, and eventually — it starts affecting payroll. That's why it's one of the first things I look at when I join a company.</p>
+          <div class="callout"><p>Growing companies also often underinvest in financial visibility. They know revenue is going up, but they don't know which clients, projects, or areas are actually profitable. That gap makes every decision harder than it needs to be — and riskier.</p></div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">03</div><div class="q-text">What should finance teams contribute beyond keeping the books organized?</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <p>Finance has a structural advantage: they see all the numbers across the whole business. That visibility should be used, not just reported.</p>
+          <p>The shift I'd push for is from reactive to proactive. Finance shouldn't just explain what happened — they should be at the table when decisions are being made. If the company is evaluating a new hire, a new market, or a new product, finance should already be able to answer: here's the cost, here's the expected return, here's the risk.</p>
+          <p>Beyond decisions, finance should be actively watching for early signals — rising costs in one department, clients taking longer to pay, a margin that's quietly compressing month over month. These are visible in the numbers before they become real problems. The question is whether anyone is actually looking — and acting on what they see.</p>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-item">
+        <button class="q-trigger" onclick="toggleQ(this)">
+          <div class="q-left"><div class="q-num">04</div><div class="q-text">Describe a situation where you identified a problem and helped improve it.</div></div>
+          <div class="q-icon">+</div>
+        </button>
+        <div class="q-body">
+          <div class="priority-list">
+            <div class="p-item">
+              <div class="p-num" style="background:rgba(184,97,26,.1);border-color:rgba(184,97,26,.25);color:var(--accent);font-family:var(--serif);font-size:16px;">①</div>
+              <div>
+                <div class="p-title">Tax issue — ~30% reduction in tax costs</div>
+                <div class="p-desc">I noticed inconsistencies between revenue and invoices and realized the company was issuing invoices when it wasn't required — generating unnecessary tax obligations. After validating the process end-to-end, I proposed and implemented a change. The result was approximately a 30% reduction in tax costs. This is the kind of thing normal bookkeeping doesn't catch — it requires understanding the business logic behind the transaction, not just the entry.</div>
+              </div>
+            </div>
+            <div class="p-item">
+              <div class="p-num" style="background:rgba(184,97,26,.1);border-color:rgba(184,97,26,.25);color:var(--accent);font-family:var(--serif);font-size:16px;">②</div>
+              <div>
+                <div class="p-title">Reconciliation automation — 2 days to minutes</div>
+                <div class="p-desc">Every month, external accountants sent entries that didn't match our system — not because the numbers were wrong, but because the import template was inconsistent. Fixing it manually took me around two days each month, with high error risk. I built an automated solution that takes their files and converts them into a clean, ready-to-import format. What took two days now takes a couple of minutes. The solution was later adopted by other LATAM teams.</div>
+              </div>
+            </div>
+            <div class="p-item">
+              <div class="p-num" style="background:rgba(184,97,26,.1);border-color:rgba(184,97,26,.25);color:var(--accent);font-family:var(--serif);font-size:16px;">③</div>
+              <div>
+                <div class="p-title">Client relationship — behavior change through understanding</div>
+                <div class="p-desc">A client wasn't sending financial data on time because they didn't see the value in it. Instead of escalating, I focused on understanding their business and explaining accounting in a way that was directly relevant to their decisions. Once they understood the real impact, the behavior changed completely — data arrived on time, and the relationship significantly improved.</div>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top:18px">I've also built account reconciliation automations using Google Apps Script, consolidated data from multiple sheets, and helped structure a financial area from scratch — implementing processes, systems, and controls to bring organization and scalability from the ground up.</p>
+          <p style="margin-top:10px"><a href="https://linkedin.com/in/Nelisa-souza" style="color:var(--accent);font-weight:500;text-decoration:none">More on LinkedIn →</a></p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end content -->
+</div><!-- end main -->
+</div><!-- end shell -->
+
+<footer>
+  <div class="foot-name">Nelisa Souza</div>
+  <a href="https://linkedin.com/in/Nelisa-souza" class="foot-link">linkedin.com/in/Nelisa-souza →</a>
+</footer>
+
+<script>
+function switchScenario(id, btn) {
+  document.querySelectorAll('.scenario').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sc-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('main-shell').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function toggleQ(trigger) {
+  const body = trigger.nextElementSibling;
+  const isOpen = trigger.classList.contains('open');
+  trigger.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
